@@ -24,7 +24,6 @@ modules:
 
   - type: dnf
     repos:
-      nonfree: negativo17
       files:
         - https://pkgs.tailscale.com/stable/fedora/tailscale.repo
         - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
