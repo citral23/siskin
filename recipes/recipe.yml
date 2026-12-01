@@ -60,8 +60,6 @@ modules:
         - gnome-keyring-pam
         - gparted
         - greetd
-        - gvfs-archive
-        - gvfs-gphoto2
         - jetbrainsmono-nerd-fonts
         - kitty
         - lm_sensors
@@ -70,10 +68,11 @@ modules:
         - mpv
         - nautilus
         - nethogs
-        - NetworkManager-openconnect
-        - NetworkManager-openvpn
+        - NetworkManager-openconnect-gnome
+        - NetworkManager-openvpn-gnome
         - NetworkManager-tui
         - niri
+        - nm-connection-editor
         - nmap-ncat
         - noctalia
         - noctalia-greeter
@@ -93,7 +92,6 @@ modules:
         - wayvnc
         - wlsunset
         - xdotool
-        - xfce-polkit
         - xwayland-satellite
         - xwininfo
         - yad
