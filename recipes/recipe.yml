@@ -8,7 +8,14 @@ image-version: latest
 modules:
   - type: containerfile
     snippets:
-      - COPY --from=ghcr.io/armada-os/armada-packages/kernel:latest /kernel /tmp/kernel
+      - COPY --from=ghcr.io/armada-os/armada/pkg/kernel:25562e5c66a6b0a7171def5d9962b319 /kernel /tmp/kernel
+      - COPY --from=ghcr.io/armada-os/armada/pkg/networkmanager:333ba8972e2f572ebc06e8c087c8da21 /rpms /tmp/pkg/networkmanager
+      - COPY --from=ghcr.io/armada-os/armada/pkg/wpa_supplicant:7af571b8de23eedf9b6c15166b847a55 /rpms /tmp/pkg/wpa_supplicant
+      - COPY --from=ghcr.io/armada-os/armada/pkg/openabl-updater:0f8e86e25efc2a646beaed75237da42e /rpms /tmp/pkg/openabl-updater
+      - COPY --from=ghcr.io/armada-os/armada/pkg/armada-ssc:5d9007b59049c53132845a7ff477b16d /rpms /tmp/pkg/armada-ssc
+      - COPY --from=ghcr.io/armada-os/armada/pkg/inputplumber:939fb73e6bd0dbb2c2485aa45eb80edd /rpms /tmp/pkg/inputplumber
+      - COPY --from=ghcr.io/armada-os/armada/pkg/libssc:e908e024598299ebca31b28a1a8e6179 /rpms /tmp/pkg/libssc
+      - COPY --from=ghcr.io/armada-os/armada/pkg/hexagonrpc:5936cf9006cc13641f8a19ff47b9eb3b /rpms /tmp/pkg/hexagonrpc
   - type: files
     files:
       - source: system
@@ -17,6 +24,7 @@ modules:
   - type: script
     scripts:
       - install-kernel.sh
+      - install-armada-packages.sh
       - vendor.sh
       - create-user.sh
       - generate-initramfs.sh
@@ -44,6 +52,7 @@ modules:
         - ddcutil
         - dialog
         - eog
+        - evtest
         - fastfetch
         - fex-emu
         - fex-emu-rootfs-fedora
@@ -70,7 +79,6 @@ modules:
         - nethogs
         - NetworkManager-openconnect-gnome
         - NetworkManager-openvpn-gnome
-        - NetworkManager-tui
         - niri
         - nm-connection-editor
         - nmap-ncat
@@ -131,6 +139,9 @@ modules:
         - armada-powerd
         - armada-device-quirks
         - armada-bootimg-sync
+        - armada-ssc
+        - inputplumber
+        - inputplumber-suspend
       masked:
         - irqbalance
         - bootloader-update
